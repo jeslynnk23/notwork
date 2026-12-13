@@ -165,12 +165,11 @@
     if (selected) {
       act = waiting ? '<button type="button" class="cue reveal-question" data-act="reveal">Reveal the question <span aria-hidden="true">→</span></button><button type="button" class="reroll" data-act="reroll">Pick someone else</button>' : '<p class="selected-caption">' + esc(e.who || "") + ' <span>· Anyone can join in or pass.</span></p>';
     } else if (p.k === "side") {
-      act = '<div class="sides"><div class="side a"><small>1</small><b>' + esc(p.s[0]) + '</b></div><div class="side b"><small>2</small><b>' + esc(p.s[1]) + '</b></div></div>' +
-        (e.done ? '<p class="after">' + COPY.after.side + '</p>' : '<button type="button" class="cue" data-act="count">Start countdown <span aria-hidden="true">3 · 2 · 1</span></button>');
+      act = '<div class="sides"><div class="side a"><b>' + esc(p.s[0]) + '</b></div><span class="vs" aria-hidden="true">or</span><div class="side b"><b>' + esc(p.s[1]) + '</b></div></div><p class="side-note">Pick a side. Minority, explain yourselves.</p>';
     } else if (p.k === "point") {
       act = e.done ? '<p class="after">' + COPY.after.point + '</p>' : '<button type="button" class="cue" data-act="count">Start countdown <span aria-hidden="true">3 · 2 · 1</span></button>';
     }
-    var how = waiting ? "This one’s for…" : K.how;
+    var how = waiting ? "This one’s for…" : p.k === "side" ? "Everyone chooses at the same time." : K.how;
     return '<div class="s-head"><div class="card-header"><span class="mood-mark">' + moodSymbol(p.m) + '</span><span>' + esc(MODES[p.m].name) + '</span><span class="card-number">No. ' + pad(e.no) + '</span></div><span class="mech">' + K.name + '</span><span class="how">' + esc(how) + "</span></div>" +
       '<div class="s-q"><p' + (waiting ? ' class="selector-question"' : "") + "><span>" + q + "</span></p></div>" +
       '<div class="s-act">' + act + "</div>" +
@@ -183,7 +182,7 @@
     var H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), W = box.clientWidth;
     if (H <= 0 || W <= 0) return;
     var m = root.getAttribute("data-m") || frame.getAttribute("data-m");
-    var lo = 16, hi = { U: 62, H: 76, A: 68, D: 64 }[m] || 60, best = lo;
+    var lo = 16, hi = Math.min(({ U: 54, H: 51, A: 56, D: 56 }[m] || 52), W * .18), best = lo;
     for (var i = 0; i < 9; i++) {
       var mid = (lo + hi) / 2; p.style.fontSize = mid + "px";
       if (p.scrollHeight <= H && p.scrollWidth <= W + 1) { best = mid; lo = mid; } else hi = mid;
@@ -194,6 +193,7 @@
     frame.setAttribute("data-m", e.p.m);
     if ((e.p.k === "up" || e.p.k === "confess") && !e.who) chooseWho(e);
     shot.innerHTML = shotHTML(e);
+    shot.dataset.kind = e.p.k;
     shot.dataset.stage = ((e.p.k === "up" || e.p.k === "confess") && !e.shown) ? "selector" : "question";
     updateUI();
     fit(frame);
@@ -215,7 +215,7 @@
     $("#keepBtn").setAttribute("aria-label", saved ? "Unsave this question" : "Save this question");
     var t = $("#thumb"), prev = history[idx - 1];
     t.disabled = !prev;
-    $("#keepBtn").innerHTML = saved ? '<span aria-hidden="true">♥</span><small>Saved</small>' : '<span aria-hidden="true">♡</span><small>Save</small>';
+    $("#keepBtn").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.1-8.8 9.1-8.8 9.1S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z"/></svg>';
     document.title = "Let’s not talk about work. · " + info(mode).name;
   }
 
@@ -335,6 +335,7 @@
   window.addEventListener("popstate", function () {
     if (openSheet) { closeSheets(); return; }
     if (app.getAttribute("data-screen") === "game") show("moods");
+    else if (app.dataset.screen === "tutorial") closeTutorial();
     else show("landing");
   });
   function startMode(m, p) {
@@ -372,6 +373,33 @@
 
   $("#startBtn").addEventListener("click", function () { show("moods"); });
   $("#moodBack").addEventListener("click", function () { show("landing"); });
+
+  /* Optional visual tutorial — no question history or score changes. */
+  var tutorialSteps = [
+    {m:"U", title:"One phone. Everyone plays.", text:"Choose the mood of the table. Draw a card, read it aloud, then let the conversation happen.", card:'<div class="t-demo-label">THE WHOLE TABLE</div><div class="t-mood-demo"><span>● The Usual</span><span>◐ Hot Takes</span><span>☾ After Hours</span><span>≋ The Deep End</span></div><div class="t-demo-foot">Pick a mood. There’s no winner.</div>'},
+    {m:"U", title:"You’re up.", text:"Find the person the card describes. Reveal their question. They answer first, then anyone can join in.", card:'<div class="t-demo-label">YOU’RE UP</div><strong>Whoever arrived last tonight.</strong><button type="button" class="t-demo-pill" data-t-demo="up">Reveal the question <span>→</span></button>'},
+    {m:"H", title:"Pick a side.", text:"Everyone chooses at the same time. The minority explains first. No correct answers, no points.", card:'<div class="t-demo-label">PICK A SIDE</div><strong>Which would you rather have?</strong><div class="t-side-demo"><span>More money.</span><i>or</i><span>More free time.</span></div>'},
+    {m:"D", title:"Point fingers.", text:"Read the question aloud. Start the countdown when everyone is ready. On POINT, point at someone.", card:'<div class="t-demo-label">POINT FINGERS</div><strong>Who here would become famous by accident?</strong><div class="t-demo-foot">3 · 2 · 1 · POINT!</div>'},
+    {m:"A", title:"Confession.", text:"Find the selected person, then reveal their question to the table. Anyone can pass. Keep it fun.", card:'<div class="t-demo-label">CONFESSION</div><strong>Whoever is closest to the door.</strong><button type="button" class="t-demo-pill" data-t-demo="confess">Reveal the question <span>→</span></button>'}
+  ];
+  var tutorialIndex = 0, tutorialReturn = "landing";
+  function renderTutorial() {
+    var t = tutorialSteps[tutorialIndex];
+    $("#tutorialTitle").textContent = t.title; $("#tutorialText").textContent = t.text;
+    $("#tutorialNumber").textContent = "0"+(tutorialIndex+1)+" / 05";
+    $("#tutorialCard").dataset.m = t.m; $("#tutorialCard").innerHTML = t.card;
+    $("#tutorialDots").innerHTML = tutorialSteps.map(function(_,i){return '<span class="'+(i===tutorialIndex?'active':'')+'"></span>';}).join('');
+    $("#tutorialPrev").disabled = tutorialIndex===0;
+    $("#tutorialNext span").textContent = tutorialIndex===tutorialSteps.length-1 ? (tutorialReturn==="game"?"Back to the game":"Let’s play") : "Next";
+  }
+  function openTutorial(){tutorialReturn=app.dataset.screen; closeSheets(true); tutorialIndex=0;renderTutorial();show("tutorial");}
+  function closeTutorial(){show(tutorialReturn);if(tutorialReturn==="game"&&history[idx])requestAnimationFrame(function(){fit(frame);});}
+  $("#tutorialCard").addEventListener("click",function(ev){var b=ev.target.closest("[data-t-demo]");if(!b)return;var k=b.dataset.tDemo;$("#tutorialCard strong").textContent=k==="up"?"What’s a luxury you’d never give up?":"What’s your most irrational ick?";var note=document.createElement("p");note.className="t-demo-foot";note.textContent="Anyone can join in or pass.";b.replaceWith(note);cardSound();});
+  $("#tutorialBtn").addEventListener("click",openTutorial);
+  $("#tutorialFromGame").addEventListener("click",openTutorial);
+  $("#tutorialExit").addEventListener("click",closeTutorial);
+  $("#tutorialPrev").addEventListener("click",function(){if(tutorialIndex>0){tutorialIndex--;renderTutorial();}});
+  $("#tutorialNext").addEventListener("click",function(){if(tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorial();}else if(tutorialReturn==="game")closeTutorial();else show("moods");});
 
   /* ───────────── Mix ───────────── */
   function renderMix() {
@@ -449,7 +477,7 @@
     toast(S.sound ? "Sound on." : "Sound off. Probably wise."); Sound.soft();
   });
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") { if (openSheet) closeSheets(); else if (app.dataset.screen === "moods") show("landing"); return; }
+    if (ev.key === "Escape") { if (openSheet) closeSheets(); else if (app.dataset.screen === "tutorial") closeTutorial(); else if (app.dataset.screen === "moods") show("landing"); return; }
     if (counting || openSheet || app.getAttribute("data-screen") !== "game" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
     var tag = (ev.target.tagName || "").toLowerCase();
     if (ev.key === "ArrowRight" || (ev.key === " " && tag !== "button")) { ev.preventDefault(); shoot(); }

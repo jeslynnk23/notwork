@@ -18,7 +18,7 @@
   // The four mechanics. One phone, the whole table, no scores.
   var KINDS = {
     up:      { name: "You’re up",     how: "Selected person answers first. Then everyone." },
-    side:    { name: "Pick a side",   how: "On three, hold up one or two fingers." },
+    side:    { name: "Pick a side",   how: "Everyone chooses at the same time." },
     point:   { name: "Point fingers", how: "On three, everyone points at someone." },
     confess: { name: "Confession",    how: "Selected person answers first. Anyone can pass." }
   };

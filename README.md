@@ -5,12 +5,12 @@ A social game for the overly acquainted.
 
 A mobile-first conversation card game for people who already know each other. Pick a mood and draw a card. One phone, the whole table, no scores.
 
-## v1.2 — The deck
+## v1.4 — The deck, refined
 
-Deep cherry, burgundy, saturated red and faded ivory, with the original editorial typography. Questions are presented as tactile, layered playing cards. Explicit Draw next card, Back, Save and Share buttons replace the camera controls. Swiping remains optional.
+Four distinctive deck colours (yellow, red, burgundy and cobalt) with editorial typography. The landing page introduces the deck, with Play now and an optional five-step visual How to play walkthrough. Clearly defined controls use consistent icons, large touch targets and tactile pressed states. Swiping remains optional.
 
 - **You’re Up:** reveal the selected person, then reveal their question publicly.
-- **Pick a Side:** show both choices, start the countdown, vote in person, discuss.
+- **Pick a Side:** show both unnumbered choices, choose simultaneously in person, then discuss. No countdown or winner.
 - **Point Fingers:** start the countdown, point together, discuss.
 - **Confession:** select a person and reveal their question publicly. Anyone can pass.
 
@@ -31,7 +31,7 @@ The landing poster, mood chooser and active game each fit the dynamic mobile vie
     ├── app.js           # the whole engine
     ├── prompts.js       # ← the content bank
     ├── 404.html
-    ├── fonts/           # Archivo, Bodoni Moda, Mrs Saint Delafield (subset)
+    ├── fonts/           # Fraunces, Familjen and legacy type assets
     ├── favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192/512.png
     ├── og.png           # 1200×630 social card
     └── manifest.webmanifest

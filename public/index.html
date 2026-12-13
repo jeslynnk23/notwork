@@ -42,22 +42,13 @@
   <section class="screen landing" id="landing" data-m="U" aria-label="Welcome">
     <div class="light" aria-hidden="true"></div>
     <div class="l-wrap">
-      <div class="l-top">
-        <span>Same friends. Different conversations.</span>
-        <span class="sig" aria-hidden="true">x</span>
+      <div class="l-top"><span class="edition">GOOD COMPANY CLUB</span><button type="button" class="icon-btn saved-header landing-save" data-open="saved" aria-label="Saved questions"><svg viewBox="0 0 24 24"><path d="M20.8 8.6c0 4.1-8.8 9.1-8.8 9.1S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z"/></svg><span class="saved-count">0</span></button></div>
+      <div class="landing-hero">
+        <h1 class="wordmark" aria-label="Let's not talk about work."><span>Let’s not talk</span><span>about <em class="strike">work<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M4 52 C40 40,70 58,120 44 S210 30,296 40"/></svg></em>.</span></h1>
+        <p class="hero-tag">Same friends. Different conversations.</p>
+        <div class="hero-deck" aria-hidden="true"><div class="hero-card hc-blue"><span>≋</span><small>THE DEEP END</small></div><div class="hero-card hc-red"><span>◐</span><small>HOT TAKES</small></div><div class="hero-card hc-wine"><span>☾</span><small>AFTER HOURS</small></div><div class="hero-card hc-yellow"><span class="hc-top">● <i>NO. 001</i></span><strong>Anything<br>but work.</strong><small>GOOD COMPANY. <b>✳</b></small></div></div>
       </div>
-
-      <h1 class="wordmark" aria-label="Let's not talk about work.">
-        <span class="w1">Let’s not</span>
-        <span class="w2">talk about</span>
-        <span class="w3"><em class="strike">work<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M4 52 C 40 40, 70 58, 120 44 S 210 30, 296 40"/></svg></em><i>.</i></span>
-      </h1>
-
-      <div class="landing-bottom">
-        <p class="positioning">A social game for the <em>overly acquainted.</em></p>
-        <button type="button" class="start-cta" id="startBtn"><span>LET’S GET INTO IT.</span><span aria-hidden="true">↗</span></button>
-        <footer class="l-foot"><p>One phone. The whole table.</p><p class="l-links"><button type="button" class="link" data-open="saved">Saved <span class="saved-count">0</span></button><button type="button" class="link sound-toggle" aria-pressed="false">Sound off</button></p></footer>
-      </div>
+      <div class="landing-bottom"><div class="landing-actions"><button type="button" class="app-primary start-cta" id="startBtn"><span>Play now</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><button type="button" class="app-secondary" id="tutorialBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-1.2.7-1.2 1.3-1.2 2.3m0 3h.01"/></svg>How to play</button></div><p class="landing-note">One phone. The whole table.</p></div>
     </div>
   </section>
 
@@ -68,6 +59,14 @@
       <h2 class="m-title">What kind of <em>night?</em></h2>
       <div class="menu" id="landingMenu"></div>
       <p class="m-foot">Pick the mood. We’ll handle the rest.</p>
+    </div>
+  </section>
+
+  <section class="screen tutorial-page" id="tutorial" aria-label="How to play">
+    <div class="t-wrap"><header class="t-top"><button type="button" class="icon-btn" id="tutorialExit" aria-label="Close tutorial"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><span>HOW TO PLAY</span><span id="tutorialNumber">01 / 05</span></header>
+      <div class="t-intro"><h2 id="tutorialTitle"></h2><p id="tutorialText"></p></div>
+      <div class="t-card" id="tutorialCard" data-m="U"></div>
+      <div class="t-bottom"><div id="tutorialDots" class="t-dots" aria-label="Tutorial progress"></div><div class="t-controls"><button class="icon-btn" id="tutorialPrev" aria-label="Previous tutorial step"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button class="app-primary" id="tutorialNext"><span>Next</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
     </div>
   </section>
 
@@ -89,10 +88,10 @@
       <div class="deck-stage"><div class="deck-back" aria-hidden="true"></div><main class="shot" id="shot" aria-live="polite"></main></div>
 
       <nav class="g-ctl" aria-label="Controls">
-        <button type="button" class="utility" id="thumb" aria-label="Previous question"><span aria-hidden="true">‹</span><small>Back</small></button>
-        <button type="button" class="draw-btn" id="drawBtn"><span>Next card</span><span aria-hidden="true">→</span></button>
-        <button type="button" class="utility" id="keepBtn" aria-pressed="false" aria-label="Save this question"><span aria-hidden="true">♡</span><small>Save</small></button>
-        <button type="button" class="utility" id="shareBtn" aria-label="Share this question"><span aria-hidden="true">↗</span><small>Share</small></button>
+        <button type="button" class="utility" id="thumb" aria-label="Previous question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button type="button" class="draw-btn" id="drawBtn"><span>Next card</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" class="utility" id="keepBtn" aria-pressed="false" aria-label="Save this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 4.1-8.8 9.1-8.8 9.1S3.2 12.7 3.2 8.6a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z"/></svg></button>
+        <button type="button" class="utility" id="shareBtn" aria-label="Share this question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 11H4v10h16V11h-2"/></svg></button>
       </nav>
     </div>
   </section>
@@ -104,7 +103,7 @@
     <div class="sheet-top"><button type="button" class="sheet-close" data-close>Close ×</button></div>
     <h2 class="sheet-title" id="moodsTitle">Change the <em>mood</em></h2>
     <div class="menu" id="sheetMenu"></div>
-    <p class="sheet-foot"><button type="button" class="link sound-toggle" aria-pressed="false">Sound off</button></p>
+    <div class="sheet-foot sheet-actions"><button type="button" class="app-secondary sound-toggle" aria-pressed="false">Sound off</button><button type="button" class="app-secondary" id="tutorialFromGame">How to play</button></div>
   </section>
 
   <section class="sheet" id="sheet-mix" role="dialog" aria-modal="true" aria-labelledby="mixTitle" hidden>
