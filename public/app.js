@@ -39,7 +39,7 @@
 
   /* ───────────── Copy ───────────── */
   var COPY = {
-    hints: ["Tap Draw next card whenever you’re ready.", "Swipe left for the next card, or use Back."],
+    hints: ["Tap Next card whenever you’re ready.", "Swipe left for the next card, or use Back."],
     after: { side: "Minority, explain yourselves. If it’s a tie or unanimous, either side can start.", point: "Most fingers? Explain yourself." },
     milestones: { 10: "Ten cards in. Nobody’s mentioned work. Probably.", 25: "Twenty-five. The table is officially warm.", 50: "Fifty. You lot are excellent company.", 100: "One hundred. Has anyone checked the time?" },
     saved: ["Saved. Good taste.", "Into the keepers.", "Saved for the next dinner."],
@@ -156,6 +156,7 @@
   }
 
   /* ───────────── Rendering a shot ───────────── */
+  function moodSymbol(m) { return {U:"●",H:"◐",A:"☾",D:"≋",S:"✦"}[m] || "✦"; }
   function shotHTML(e) {
     var p = e.p, K = KINDS[p.k], act = "";
     var selected = p.k === "up" || p.k === "confess";
@@ -170,10 +171,10 @@
       act = e.done ? '<p class="after">' + COPY.after.point + '</p>' : '<button type="button" class="cue" data-act="count">Start countdown <span aria-hidden="true">3 · 2 · 1</span></button>';
     }
     var how = waiting ? "This one’s for…" : K.how;
-    return '<div class="s-head"><span class="mech">' + K.name + '</span><span class="how">' + esc(how) + "</span></div>" +
+    return '<div class="s-head"><div class="card-header"><span class="mood-mark">' + moodSymbol(p.m) + '</span><span>' + esc(MODES[p.m].name) + '</span><span class="card-number">No. ' + pad(e.no) + '</span></div><span class="mech">' + K.name + '</span><span class="how">' + esc(how) + "</span></div>" +
       '<div class="s-q"><p' + (waiting ? ' class="selector-question"' : "") + "><span>" + q + "</span></p></div>" +
       '<div class="s-act">' + act + "</div>" +
-      '<div class="s-meta"><span>No. ' + pad(e.no) + " · " + esc(MODES[p.m].name) + "</span>" + (e.sent ? '<span class="sent">' + COPY.sent + "</span>" : "") + '<span class="card-suit" aria-hidden="true">✳</span></div>';
+      '<div class="s-meta"><span>' + ({U:'Good company. Good questions.',H:'Interesting hill to die on.',A:'Between us, obviously.',D:'Not therapy. Just dinner.'}[p.m] || '') + "</span>" + (e.sent ? '<span class="sent">' + COPY.sent + "</span>" : "") + '<span class="card-suit" aria-hidden="true">' + moodSymbol(p.m) + '</span></div>';
   }
   function fit(root) {
     var box = $(".s-q", root), p = box && $("p", box);
@@ -214,7 +215,7 @@
     $("#keepBtn").setAttribute("aria-label", saved ? "Unsave this question" : "Save this question");
     var t = $("#thumb"), prev = history[idx - 1];
     t.disabled = !prev;
-    $("#keepBtn").innerHTML = saved ? '<span aria-hidden="true">♥</span> Saved' : '<span aria-hidden="true">♡</span> Save';
+    $("#keepBtn").innerHTML = saved ? '<span aria-hidden="true">♥</span><small>Saved</small>' : '<span aria-hidden="true">♡</span><small>Save</small>';
     document.title = "Let’s not talk about work. · " + info(mode).name;
   }
 

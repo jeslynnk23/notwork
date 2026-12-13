@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%%TITLE%%</title>
 <meta name="description" content="%%DESC%%">
-<meta name="theme-color" content="#120205">
+<meta name="theme-color" content="#100f0d">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -29,8 +29,8 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -78,23 +78,21 @@
       
 
       <header class="g-top">
-        <button type="button" class="mini" id="homeBtn" aria-label="Home"><b>← Home</b></button>
+        <button type="button" class="mini" id="homeBtn" aria-label="Home"><b>Let’s not talk<br>about <s>work</s>.</b></button>
         <button type="button" class="mood-btn" id="moodBtn" data-open="moods" aria-label="Change the mood">
           <span class="dot" id="moodDot"></span><span id="moodName">The Usual</span>
           <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
         </button>
+        <button type="button" class="saved-header" data-open="saved" aria-label="Saved questions">♥ <span class="saved-count">0</span></button>
       </header>
 
       <div class="deck-stage"><div class="deck-back" aria-hidden="true"></div><main class="shot" id="shot" aria-live="polite"></main></div>
 
       <nav class="g-ctl" aria-label="Controls">
-        <button type="button" class="draw-btn" id="drawBtn"><span>Draw next card</span><span aria-hidden="true">→</span></button>
-        <div class="utility-row">
-          <button type="button" class="utility" id="thumb" aria-label="Previous question"><span aria-hidden="true">←</span> Back</button>
-          <button type="button" class="utility" id="keepBtn" aria-pressed="false"><span aria-hidden="true">♡</span> Save</button>
-          <button type="button" class="utility" id="shareBtn"><span aria-hidden="true">↗</span> Share</button>
-          <button type="button" class="utility saved-btn" data-open="saved">Saved <span class="saved-count">0</span></button>
-        </div>
+        <button type="button" class="utility" id="thumb" aria-label="Previous question"><span aria-hidden="true">‹</span><small>Back</small></button>
+        <button type="button" class="draw-btn" id="drawBtn"><span>Next card</span><span aria-hidden="true">→</span></button>
+        <button type="button" class="utility" id="keepBtn" aria-pressed="false" aria-label="Save this question"><span aria-hidden="true">♡</span><small>Save</small></button>
+        <button type="button" class="utility" id="shareBtn" aria-label="Share this question"><span aria-hidden="true">↗</span><small>Share</small></button>
       </nav>
     </div>
   </section>
@@ -111,7 +109,7 @@
 
   <section class="sheet" id="sheet-mix" role="dialog" aria-modal="true" aria-labelledby="mixTitle" hidden>
     <div class="sheet-top"><button type="button" class="sheet-close" data-close>Close ×</button></div>
-    <h2 class="sheet-title" id="mixTitle">Surprise <em>us</em></h2>
+    <h2 class="sheet-title" id="mixTitle">Surprise us</h2>
     <p class="sheet-sub">A bit of everything. Leave out anything this table isn’t in the mood for.</p>
     <div class="mix" id="mixOpts"></div>
     <button type="button" class="pill" id="mixGo">Start the mix</button>
@@ -119,7 +117,7 @@
 
   <section class="sheet" id="sheet-saved" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
     <div class="sheet-top"><button type="button" class="sheet-close" data-close>Close ×</button></div>
-    <h2 class="sheet-title" id="savedTitle">The <em>keepers</em></h2>
+    <h2 class="sheet-title" id="savedTitle">Saved</h2>
     <p class="sheet-sub" id="savedSub">The good ones.</p>
     <ol class="saved-list" id="savedList"></ol>
   </section>
