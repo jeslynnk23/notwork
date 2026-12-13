@@ -39,10 +39,11 @@ await copyDir(pub, dist);
 // load the content bank exactly as the browser does
 const sandbox = { window: {} };
 vm.runInNewContext(await fs.readFile(path.join(pub, "prompts.js"), "utf8"), sandbox);
-const { prompts, modes } = sandbox.window.EST_CONTENT;
+const { prompts, modes, archived = [] } = sandbox.window.EST_CONTENT;
+const allPrompts = [...prompts, ...archived];
 
 const ids = new Set();
-for (const p of prompts) {
+for (const p of allPrompts) {
   if (ids.has(p.id)) throw new Error(`Duplicate prompt ID: ${p.id}`);
   if (!modes[p.m]) throw new Error(`Unknown mode for ${p.id}`);
   ids.add(p.id);
@@ -63,7 +64,7 @@ await fs.writeFile(path.join(dist, "index.html"), fill({
 }));
 
 await fs.mkdir(path.join(dist, "q"), { recursive: true });
-for (const p of prompts) {
+for (const p of allPrompts) {
   const m = modes[p.m];
   await fs.writeFile(path.join(dist, "q", `${p.id}.html`), fill({
     TITLE: esc(`${p.t} — Let’s not talk about work.`),
@@ -76,4 +77,4 @@ for (const p of prompts) {
   }));
 }
 
-console.log(`Built ${prompts.length} prompts across ${Object.keys(modes).length} modes → dist/ ${origin ? `(origin ${origin})` : "(no origin set: og:image will be relative)"}`);
+console.log(`Built ${prompts.length} prompts across ${Object.keys(modes).length} modes (+${archived.length} archived share links) → dist/ ${origin ? `(origin ${origin})` : "(no origin set: og:image will be relative)"}`);

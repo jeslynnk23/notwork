@@ -5,6 +5,14 @@ A social game for the overly acquainted.
 
 A mobile-first conversation card game for people who already know each other. Pick a mood and draw a card. One phone, the whole table, no scores.
 
+## v1.6 — All four moods reviewed
+
+110 further cards rewritten: 44 The Usual, 32 After Hours and 34 The Deep End. Hot Takes is unchanged from v1.5. All 281 active cards remain available; retired cards retain their original IDs for shared links and favourites. No visual or gameplay changes.
+
+## v1.5 — Hot Takes, rewritten
+
+61 active Hot Takes: 12 originals retained, 49 new cards. Retired cards remain accessible by existing shared links and saved favourites, but are excluded from random draws. Other moods and the visual interface are unchanged.
+
 ## v1.4 — The deck, refined
 
 Four distinctive deck colours (yellow, red, burgundy and cobalt) with editorial typography. The landing page introduces the deck, with Play now and an optional five-step visual How to play walkthrough. Clearly defined controls use consistent icons, large touch targets and tactile pressed states. Swiping remains optional.
@@ -70,7 +78,7 @@ Everything lives in `public/prompts.js`:
 
 ```js
 ["U-081", "Who here would be the worst houseguest?", "point"],
-["H-062", "Is it ever acceptable to clap when the plane lands?", "side", ["Always", "Never"]],
+["H-111", "A new debate prompt goes here?", "side", ["First position", "Second position"]],
 ["A-077", "What’s the last thing you lied about?"],          // uses the mood's default mechanic
 ```
 

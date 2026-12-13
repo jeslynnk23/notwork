@@ -7,6 +7,7 @@
   var C = window.EST_CONTENT, MODES = C.modes, KINDS = C.kinds, CHOOSERS = C.choosers;
   var BYID = {}, POOL = {};
   C.prompts.forEach(function (p) { BYID[p.id] = p; (POOL[p.m] = POOL[p.m] || []).push(p); });
+  (C.archived || []).forEach(function (p) { BYID[p.id] = p; });
   var CORE = Object.keys(MODES);
   var MIX = { key: "S", name: "Surprise Us", line: "A bit of everything. You choose what’s in it." };
   var info = function (k) { return k === "S" ? MIX : MODES[k]; };
