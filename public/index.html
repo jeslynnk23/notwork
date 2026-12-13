@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%%TITLE%%</title>
+<meta name="description" content="%%DESC%%">
+<meta name="theme-color" content="#120205">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Not Work">
+<meta name="est-share" content="%%SHARE_STYLE%%">
+<meta name="est-q" content="%%QID%%">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LET'S NOT TALK ABOUT WORK.">
+<meta property="og:title" content="%%OG_TITLE%%">
+<meta property="og:description" content="%%DESC%%">
+<meta property="og:image" content="%%ORIGIN%%/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="%%URL%%">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="%%OG_TITLE%%">
+<meta name="twitter:description" content="%%DESC%%">
+<meta name="twitter:image" content="%%ORIGIN%%/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<p class="desk-note" aria-hidden="true">Best on a phone, in the middle of a table, after dark.<small>Space shoots · ← back · K save · S share · M mood</small></p>
+
+<div id="app" class="app" data-screen="landing">
+
+  <!-- ───────────── LANDING ───────────── -->
+  <section class="screen landing" id="landing" data-m="U" aria-label="Welcome">
+    <div class="light" aria-hidden="true"></div>
+    <div class="l-wrap">
+      <div class="l-top">
+        <span>Same friends. Different conversations.</span>
+        <span class="sig" aria-hidden="true">x</span>
+      </div>
+
+      <h1 class="wordmark" aria-label="Let's not talk about work.">
+        <span class="w1">Let’s not</span>
+        <span class="w2">talk about</span>
+        <span class="w3"><em class="strike">work<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M4 52 C 40 40, 70 58, 120 44 S 210 30, 296 40"/></svg></em><i>.</i></span>
+      </h1>
+
+      <div class="landing-bottom">
+        <p class="positioning">A social game for the <em>overly acquainted.</em></p>
+        <button type="button" class="start-cta" id="startBtn"><span>LET’S GET INTO IT.</span><span aria-hidden="true">↗</span></button>
+        <footer class="l-foot"><p>One phone. The whole table.</p><p class="l-links"><button type="button" class="link" data-open="saved">Saved <span class="saved-count">0</span></button><button type="button" class="link sound-toggle" aria-pressed="false">Sound off</button></p></footer>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen moods-page" id="moods" aria-label="Choose a mood" data-m="A">
+    <div class="light" aria-hidden="true"></div>
+    <div class="m-wrap">
+      <header class="m-top"><button type="button" class="link" id="moodBack">← Back</button><span>GOOD COMPANY.</span></header>
+      <h2 class="m-title">What kind of <em>night?</em></h2>
+      <div class="menu" id="landingMenu"></div>
+      <p class="m-foot">Pick the mood. We’ll handle the rest.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── GAME: the frame ───────────── -->
+  <section class="screen game" id="game" aria-label="Questions">
+    <div class="frame" id="frame" data-m="U">
+      <div class="light" aria-hidden="true"></div>
+      <div class="marks" aria-hidden="true"></div>
+
+      <header class="g-top">
+        <button type="button" class="mini" id="homeBtn" aria-label="Home"><b>Let’s not talk about</b> <em>work.</em></button>
+        <button type="button" class="mood-btn" id="moodBtn" data-open="moods" aria-label="Change the mood">
+          <span class="dot" id="moodDot"></span><span id="moodName">The Usual</span>
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5"/></svg>
+        </button>
+      </header>
+
+      <main class="shot" id="shot" aria-live="polite"></main>
+
+      <nav class="g-ctl" aria-label="Controls">
+        <button type="button" class="thumb" id="thumb" aria-label="Previous question"></button>
+        <button type="button" class="ctl" id="keepBtn" aria-label="Save this question" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></svg>
+        </button>
+        <button type="button" class="shutter" id="shutter" aria-label="Next question">
+          <svg viewBox="0 0 80 80" aria-hidden="true"><circle class="ring" cx="40" cy="40" r="37"/><circle class="charge" cx="40" cy="40" r="37"/><circle class="disc" cx="40" cy="40" r="29"/></svg><span class="shutter-label">Next question</span>
+        </button>
+        <button type="button" class="ctl" id="shareBtn" aria-label="Share this question">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M5 13.5V20h14v-6.5"/></svg>
+        </button>
+        <button type="button" class="ctl saved-btn" data-open="saved" aria-label="Saved questions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4.5L5 20z"/></svg>
+          <span class="saved-count badge">0</span>
+        </button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ───────────── SHEETS ───────────── -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <section class="sheet" id="sheet-moods" role="dialog" aria-modal="true" aria-labelledby="moodsTitle" hidden>
+    <div class="grip" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="moodsTitle">Change the <em>mood</em></h2>
+    <div class="menu" id="sheetMenu"></div>
+    <p class="sheet-foot"><button type="button" class="link sound-toggle" aria-pressed="false">Sound off</button></p>
+  </section>
+
+  <section class="sheet" id="sheet-mix" role="dialog" aria-modal="true" aria-labelledby="mixTitle" hidden>
+    <div class="grip" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="mixTitle">Surprise <em>us</em></h2>
+    <p class="sheet-sub">A bit of everything. Leave out anything this table isn’t in the mood for.</p>
+    <div class="mix" id="mixOpts"></div>
+    <button type="button" class="pill" id="mixGo">Shoot the mix</button>
+  </section>
+
+  <section class="sheet" id="sheet-saved" role="dialog" aria-modal="true" aria-labelledby="savedTitle" hidden>
+    <div class="grip" aria-hidden="true"></div>
+    <h2 class="sheet-title" id="savedTitle">The <em>keepers</em></h2>
+    <p class="sheet-sub" id="savedSub">The good ones.</p>
+    <ol class="saved-list" id="savedList"></ol>
+  </section>
+
+  <div class="count" id="count" aria-live="assertive"></div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="grain" aria-hidden="true"></div>
+</div>
+
+<noscript><p style="padding:2rem;color:#efe4d0;font-family:sans-serif">This needs JavaScript. Turn it on and we’ll stop talking about work.</p></noscript>
+<script src="/prompts.js" defer></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
