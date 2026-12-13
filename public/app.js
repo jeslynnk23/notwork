@@ -1,5 +1,5 @@
-/* LET'S NOT TALK ABOUT WORK. — the camera
-   Every question is a shot taken at the table. Hold the shutter, let go, flash.
+/* LET'S NOT TALK ABOUT WORK. — the deck
+   One phone, one table. Draw a card and talk.
    No frameworks, no tracking, no backend. */
 (function () {
   "use strict";
@@ -39,15 +39,15 @@
 
   /* ───────────── Copy ───────────── */
   var COPY = {
-    hints: ["Tap the shutter for the next question.", "Swipe the shot away for the next. Tap the little photo to go back."],
+    hints: ["Tap Draw next card whenever you’re ready.", "Swipe left for the next card, or use Back."],
     after: { side: "Minority, explain yourselves. If it’s a tie or unanimous, either side can start.", point: "Most fingers? Explain yourself." },
-    milestones: { 10: "Ten shots in. Nobody’s mentioned work. Probably.", 25: "Twenty-five. The table is officially warm.", 50: "Fifty. You lot are excellent company.", 100: "One hundred. Has anyone checked the time?" },
+    milestones: { 10: "Ten cards in. Nobody’s mentioned work. Probably.", 25: "Twenty-five. The table is officially warm.", 50: "Fifty. You lot are excellent company.", 100: "One hundred. Has anyone checked the time?" },
     saved: ["Saved. Good taste.", "Into the keepers.", "Saved for the next dinner."],
     unsaved: ["Unsaved. Harsh but fair.", "Back into the dark it goes."],
     copied: ["Link copied. Pass it under the table.", "Copied. Go start something in another group chat."],
     fast: ["Tough crowd.", "Picky table, this.", "Skipping is allowed. Encouraged, even."],
-    rollover: "That’s every shot in this mood. Starting the roll again.",
-    first: "That’s the first shot of the night.",
+    rollover: "That’s every card in this mood. Reshuffling the deck.",
+    first: "That’s the first card of the night.",
     sent: "sent to you"
   };
 
@@ -67,7 +67,7 @@
   /* ───────────── State ───────────── */
   var mode = S.mode && (MODES[S.mode] || S.mode === "S") ? S.mode : "U";
   var history = [], idx = -1, sessionSeen = {}, usedWho = new Set(), busy = false, lastNexts = [], lastFast = 0;
-  var app = $("#app"), frame = $("#frame"), shot = $("#shot"), flashEl = $("#flash");
+  var app = $("#app"), frame = $("#frame"), shot = $("#shot");
 
   /* ───────────── Sound: off by default, synthesised ───────────── */
   var Sound = (function () {
@@ -162,18 +162,18 @@
     var waiting = selected && !e.shown;
     var q = esc(waiting ? (e.who || "Picking someone…") : p.t);
     if (selected) {
-      act = waiting ? '<button type="button" class="cue reveal-question" data-act="reveal">Reveal the question <span aria-hidden="true">→</span></button><button type="button" class="reroll" data-act="reroll">Not them? Pick someone else</button>' : '<p class="selected-caption">' + esc(e.who || "") + ' <span>· Anyone can join in or pass.</span></p>';
+      act = waiting ? '<button type="button" class="cue reveal-question" data-act="reveal">Reveal the question <span aria-hidden="true">→</span></button><button type="button" class="reroll" data-act="reroll">Pick someone else</button>' : '<p class="selected-caption">' + esc(e.who || "") + ' <span>· Anyone can join in or pass.</span></p>';
     } else if (p.k === "side") {
       act = '<div class="sides"><div class="side a"><small>1</small><b>' + esc(p.s[0]) + '</b></div><div class="side b"><small>2</small><b>' + esc(p.s[1]) + '</b></div></div>' +
-        (e.done ? '<p class="after">' + COPY.after.side + '</p>' : '<button type="button" class="cue" data-act="count">Count us in <span aria-hidden="true">3 · 2 · 1</span></button>');
+        (e.done ? '<p class="after">' + COPY.after.side + '</p>' : '<button type="button" class="cue" data-act="count">Start countdown <span aria-hidden="true">3 · 2 · 1</span></button>');
     } else if (p.k === "point") {
-      act = e.done ? '<p class="after">' + COPY.after.point + '</p>' : '<button type="button" class="cue" data-act="count">Count us in <span aria-hidden="true">3 · 2 · 1</span></button>';
+      act = e.done ? '<p class="after">' + COPY.after.point + '</p>' : '<button type="button" class="cue" data-act="count">Start countdown <span aria-hidden="true">3 · 2 · 1</span></button>';
     }
     var how = waiting ? "This one’s for…" : K.how;
     return '<div class="s-head"><span class="mech">' + K.name + '</span><span class="how">' + esc(how) + "</span></div>" +
       '<div class="s-q"><p' + (waiting ? ' class="selector-question"' : "") + "><span>" + q + "</span></p></div>" +
       '<div class="s-act">' + act + "</div>" +
-      '<div class="s-meta"><span>No. ' + pad(e.no) + " · " + esc(MODES[p.m].name) + "</span>" + (e.sent ? '<span class="sent">' + COPY.sent + "</span>" : "") + stamp() + "</div>";
+      '<div class="s-meta"><span>No. ' + pad(e.no) + " · " + esc(MODES[p.m].name) + "</span>" + (e.sent ? '<span class="sent">' + COPY.sent + "</span>" : "") + '<span class="card-suit" aria-hidden="true">✳</span></div>';
   }
   function fit(root) {
     var box = $(".s-q", root), p = box && $("p", box);
@@ -197,7 +197,7 @@
     updateUI();
     fit(frame);
     requestAnimationFrame(function () { if (history[idx] === e) fit(frame); });
-    if (develop && motionOK()) { frame.classList.remove("developing"); void frame.offsetWidth; frame.classList.add("developing"); }
+    if (develop && motionOK()) { anim(shot, [{ transform: "translateX(22px) rotate(3deg) scale(.98)", opacity: .25 }, { transform: "none", opacity: 1 }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }); }
   }
   function chooseWho(e) {
     var list = CHOOSERS[e.p.m] || CHOOSERS.U;
@@ -214,80 +214,27 @@
     $("#keepBtn").setAttribute("aria-label", saved ? "Unsave this question" : "Save this question");
     var t = $("#thumb"), prev = history[idx - 1];
     t.disabled = !prev;
-    t.innerHTML = prev ? '<span class="t-mini" data-m="' + prev.p.m + '"><span class="light"></span><i>' + esc(prev.p.t.split(" ").slice(0, 7).join(" ")) + "…</i></span>" : "";
+    $("#keepBtn").innerHTML = saved ? '<span aria-hidden="true">♥</span> Saved' : '<span aria-hidden="true">♡</span> Save';
     document.title = "Let’s not talk about work. · " + info(mode).name;
   }
 
   /* ───────────── Flash + motion ───────────── */
   function anim(el, frames, o) { if (!el || !el.animate) return { finished: Promise.resolve() }; return el.animate(frames, o); }
-  function flash(strength) {
-    if (!motionOK()) return;
-    anim(flashEl, [{ opacity: strength || 1 }, { opacity: 0 }], { duration: 560, easing: "cubic-bezier(.05,.7,.3,1)" });
-  }
-  function ghostOf(e) { // a copy of the current shot, to fly into the camera roll
-    var r = frame.getBoundingClientRect(), a = app.getBoundingClientRect();
-    var g = document.createElement("div");
-    g.className = "ghost"; g.setAttribute("data-m", e.p.m);
-    g.style.width = r.width + "px"; g.style.height = r.height + "px";
-    g.style.left = (r.left - a.left) + "px"; g.style.top = (r.top - a.top) + "px";
-    g.innerHTML = '<div class="light"></div>';
-    var s = shot.cloneNode(true); s.removeAttribute("id"); s.setAttribute("aria-hidden", "true");
-    s.style.top = shot.offsetTop + "px"; s.style.height = shot.offsetHeight + "px"; s.style.bottom = "auto";
-    g.appendChild(s);
-    app.appendChild(g);
-    return g;
-  }
-  function thumbXform() {
-    var r = frame.getBoundingClientRect(), t = $("#thumb").getBoundingClientRect();
-    var sc = t.width / r.width;
-    return { x: t.left - r.left, y: t.top - r.top + (t.height - r.height * sc) / 2, s: sc };
-  }
-
-  // Take the next shot.
+  function cardSound() { if (S.sound) Sound.soft(); buzz(9); }
   function shoot(opts) {
     opts = opts || {};
     if (counting || (busy && !opts.force)) return;
     busy = true;
-    var now = Date.now();
-    lastNexts = lastNexts.filter(function (t) { return now - t < 6000; }); lastNexts.push(now);
-    if (lastNexts.length >= 6 && now - lastFast > 30000) { lastFast = now; setTimeout(function () { toast(rand(COPY.fast)); }, 600); }
-
-    var old = history[idx], g = null;
-    if (old && motionOK() && app.getAttribute("data-screen") === "game") g = ghostOf(old);
-    flash(.38); Sound.shutter(); buzz(12);
-
+    cardSound();
     if (opts.p) commit(opts.p, { sent: !!opts.sent });
     else if (idx < history.length - 1 && !opts.fresh) idx++;
     else commit(pick(mode));
     mount(history[idx], true);
-
-    if (g) {
-      var x = thumbXform();
-      anim(g, [{ transform: "none", borderRadius: "0px" }, { transform: "translate(" + x.x + "px," + x.y + "px) scale(" + x.s + ")", borderRadius: (10 / x.s) + "px" }],
-        { duration: 560, delay: 60, easing: "cubic-bezier(.55,0,.25,1)", fill: "forwards" }).finished.then(function () { g.remove(); }, function () { g.remove(); });
-    }
-    if (S.hints < COPY.hints.length && history.length >= S.hints + 1) { var h = COPY.hints[S.hints++]; save(); setTimeout(function () { toast(h, 3200); }, 1100); }
-    setTimeout(function () { busy = false; }, 340);
+    setTimeout(function () { busy = false; }, 300);
   }
-
-  // Go back to the last shot: it grows out of the camera roll.
   function back() {
-    if (busy || counting) return;
-    if (idx <= 0) { toast(COPY.first); return; }
-    busy = true;
-    var prev = history[idx - 1];
-    if (!motionOK()) { idx--; mount(prev); busy = false; return; }
-    var cur = history[idx];
-    idx--;
-    mount(prev);
-    // fly a ghost of the shot we're leaving down to the roll? No: grow the old one out instead.
-    var g = ghostOf(prev), x = thumbXform();
-    shot.style.visibility = "hidden";
-    anim(g, [{ transform: "translate(" + x.x + "px," + x.y + "px) scale(" + x.s + ")", borderRadius: (10 / x.s) + "px" }, { transform: "none", borderRadius: "0px" }],
-      { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }).finished.then(done, done);
-    function done() { g.remove(); shot.style.visibility = ""; busy = false; }
-    Sound.soft();
-    void cur;
+    if (busy || counting || idx <= 0) return;
+    idx--; mount(history[idx], true); cardSound();
   }
 
   /* ───────────── Mechanics ───────────── */
@@ -306,7 +253,7 @@
         setTimeout(function () { go(i + 1); }, 650);
       } else {
         ov.innerHTML = '<b class="word">' + (e.p.k === "side" ? "Vote<em>!</em>" : "Point<em>!</em>") + "</b>";
-        flash(.38); Sound.point(); buzz([30, 40, 30]);
+        Sound.point(); buzz([30, 40, 30]);
         setTimeout(function () { end(); }, 950);
       }
     };
@@ -323,7 +270,7 @@
     var e = history[idx], act = b.getAttribute("data-act");
     if (act === "reroll") shuffleWho(e);
     else if (act === "count") countdown();
-    else if (act === "reveal") { e.shown = true; mount(e); flash(.25); Sound.shutter(); }
+    else if (act === "reveal") { e.shown = true; mount(e, true); cardSound(); }
   });
   shot.addEventListener("contextmenu", function (ev) { ev.preventDefault(); });
 
@@ -343,27 +290,14 @@
     }
   });
 
-  /* ───────────── The shutter: hold to charge, release to fire ───────────── */
-  (function () {
-    var btn = $("#shutter"), armed = false;
-    function arm(ev) {
-      if (busy || counting) return;
-      armed = true; btn.classList.add("charging"); frame.classList.add("arming"); Sound.charge(); buzz(4);
-      try { btn.setPointerCapture(ev.pointerId); } catch (e) {}
-    }
-    function disarm() { armed = false; btn.classList.remove("charging"); frame.classList.remove("arming"); }
-    btn.addEventListener("pointerdown", function (ev) { if (ev.pointerType === "mouse" && ev.button !== 0) return; arm(ev); });
-    btn.addEventListener("pointerup", function () { if (!armed) return; disarm(); shoot(); });
-    btn.addEventListener("pointercancel", disarm);
-    btn.addEventListener("click", function (ev) { if (ev.detail === 0) shoot(); }); // keyboard
-  })();
+  $("#drawBtn").addEventListener("click", function () { shoot(); });
 
   /* ───────────── Save / share ───────────── */
   function toggleSave() {
     var e = history[idx]; if (!e) return;
     var i = S.kept.indexOf(e.p.id);
     if (i >= 0) { S.kept.splice(i, 1); toast(rand(COPY.unsaved)); }
-    else { S.kept.unshift(e.p.id); toast(rand(COPY.saved)); buzz(10); Sound.soft(); flash(0.25); }
+    else { S.kept.unshift(e.p.id); toast(rand(COPY.saved)); buzz(10); Sound.soft(); }
     save(); updateUI(); updateSavedCount();
   }
   function updateSavedCount() { $$(".saved-count").forEach(function (el) { el.textContent = S.kept.length; el.setAttribute("data-n", S.kept.length); }); }
@@ -473,7 +407,7 @@
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
   }
   $("#scrim").addEventListener("click", function () { closeSheets(); });
-  document.addEventListener("click", function (ev) { var o = ev.target.closest("[data-open]"); if (o) openS(o.getAttribute("data-open")); });
+  document.addEventListener("click", function (ev) { if (ev.target.closest("[data-close]")) { closeSheets(); return; } var o = ev.target.closest("[data-open]"); if (o) openS(o.getAttribute("data-open")); });
   $$(".sheet").forEach(function (sh) {
     var y0 = null;
     sh.addEventListener("touchstart", function (ev) { y0 = sh.scrollTop <= 0 ? ev.touches[0].clientY : null; }, { passive: true });
@@ -482,7 +416,7 @@
   function renderSaved() {
     var list = $("#savedList");
     if (!S.kept.length) {
-      list.innerHTML = '<li class="saved-empty">Nothing yet. Double-tap a shot, or tap the heart, when a question earns it.</li>';
+      list.innerHTML = '<li class="saved-empty">Nothing yet. Tap Save when a question earns it.</li>';
       $("#savedSub").textContent = "The good ones live here.";
       return;
     }
@@ -511,7 +445,7 @@
   document.addEventListener("click", function (ev) {
     if (!ev.target.closest(".sound-toggle")) return;
     S.sound = !S.sound; save(); setSoundUI();
-    toast(S.sound ? "Sound on. Shutter clicks only." : "Sound off. Probably wise."); Sound.soft();
+    toast(S.sound ? "Sound on." : "Sound off. Probably wise."); Sound.soft();
   });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") { if (openSheet) closeSheets(); else if (app.dataset.screen === "moods") show("landing"); return; }
@@ -548,7 +482,7 @@
     var sp = BYID[sid];
     requestAnimationFrame(function () {
       if (sp) { mode = sp.m; S.mode = sp.m; save(); app.setAttribute("data-screen", "game"); try { window.history.pushState({ lntaw: 1 }, ""); } catch (e) {} shoot({ force: true, fresh: true, p: sp, sent: true }); }
-      else { startMode(mode); toast("That shot’s gone missing. Here’s a fresh one."); }
+      else { startMode(mode); toast("That card’s gone missing. Here’s a fresh one."); }
     });
   }
 })();

@@ -3,33 +3,16 @@
 **Same friends. Different conversations.**
 A social game for the overly acquainted.
 
-A conversation camera for people who already know each other. Someone pulls out their phone mid-dinner, picks the mood of the table and takes the first shot. The people around the table are the entertainment; the phone just gives them something better to talk about.
+A mobile-first conversation card game for people who already know each other. Pick a mood and draw a card. One phone, the whole table, no scores.
 
----
+## v1.2 — The deck
 
-## The concept: a flash camera at the dinner table
+Deep cherry, burgundy, saturated red and faded ivory, with the original editorial typography. Questions are presented as tactile, layered playing cards. Explicit Draw next card, Back, Save and Share buttons replace the camera controls. Swiping remains optional.
 
-After dark, direct flash, cherry lacquer. Every question is a **shot taken at the table**: you hold the shutter, it charges, you let go, the screen flashes white and the question develops out of the glare like a CCD photo. A real date stamp sits in the corner. The last question shrinks into a little camera-roll photo in the bottom-left corner, and you tap it to go back.
-
-**Look:** deep cherry and burgundy, saturated red, faded ivory. A heavy condensed sans (Archivo) is set against a fashion italic (Bodoni Moda), with a marker script for the odd signature. Flash fall-off, a glint on the lacquer, viewfinder corners and moving grain over everything, flash included.
-
-**Four moods, one palette lit four ways:**
-
-| Mood | Lighting | Voice |
-|---|---|---|
-| The Usual | Cherry lacquer under flash | Heavy sans, sentence case |
-| Hot Takes | Saturated red screen, black type | Shouty condensed capitals |
-| After Hours | Near-black burgundy, pink accents | Bodoni italic |
-| The Deep End | Ivory paper, cherry ink | Bodoni roman |
-| Surprise Us | All four, your choice | |
-
-**Four mechanics (one phone, the whole table, no scores):**
-- **You’re up:** the phone shuffles through and picks who answers first (“Whoever last sent a voice note.”). Tap to re-pick, then reveal the question. Everyone joins in.
-- **Pick a side:** the phone goes in the middle, split into two sides. Tap *On three, point*: 3, 2, 1, the flash goes off, everyone holds up one or two fingers. The minority explains first.
-- **Point fingers:** *Count us in*: 3, 2, 1, flash, everyone points at someone. *Most fingers? Explain yourself.*
-- **Confession:** a playful selector chooses who answers first, then a tap reveals the question publicly. Anyone can pass.
-
-**Controls:** tap the shutter (or hold and release it) (or swipe left) for the next shot. Tap the camera-roll photo (or swipe right) to go back. Double-tap the shot to save it.
+- **You’re Up:** reveal the selected person, then reveal their question publicly.
+- **Pick a Side:** show both choices, start the countdown, vote in person, discuss.
+- **Point Fingers:** start the countdown, point together, discuss.
+- **Confession:** select a person and reveal their question publicly. Anyone can pass.
 
 ## Mobile UX refinement
 
@@ -101,4 +84,4 @@ The build fails loudly on duplicate IDs or unknown mood prefixes.
 
 ## Local storage
 
-One key, `est.v1`, holds: seen prompt IDs per mood, saved IDs, shot counter, last mood, Surprise Us mix, sound preference. (The key name is kept from v1 so existing visitors keep their history.) Clear site data to reset.
+One key, `est.v1`, holds: seen prompt IDs per mood, saved IDs, card counter, last mood, Surprise Us mix, sound preference. (The key name is kept from v1 so existing visitors keep their history.) Clear site data to reset.
